@@ -24,6 +24,11 @@ def main() -> None:
         raise ValueError(f"review is {len(REVIEW)} chars, gate is 1-199")
     if "\n" in REVIEW or not REVIEW.strip():
         raise ValueError("review must be a single non-empty line")
+    # Brief check: star rating, the 1:47 a.m. impulse buy and the named
+    # subscription must all survive any future edit of the line.
+    for marker in ("★☆☆☆☆", "1:47 a.m.", "Duolingo"):
+        if marker not in REVIEW:
+            raise ValueError(f"review is missing its {marker!r} beat")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(REVIEW)
