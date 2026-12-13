@@ -4,16 +4,16 @@ Entry for the make.fun bounty "Your Wallet's One-Line Yelp Review of Your
 Spending" (u-azazex-your-wallet-s-one-line-yelp-review-of-your-0f471abd).
 
 The program writes one text to /output/entry.txt: a single line,
-154 characters of plain UTF-8, no trailing newline. It is fully
+174 characters of plain UTF-8, no trailing newline. It is fully
 deterministic: every run writes the same bytes.
 """
 
 import os
 
 REVIEW = (
-    "★☆☆☆☆ Would not be owned again: I funded a $63 burrito blanket "
-    "at 1:47 a.m. and 11 months of Duolingo stuck on 'hola', "
-    "then he asked me where it all went."
+    "★☆☆☆☆ I have carried this man for 6 years, through a $180 "
+    "karaoke machine used twice and a dating subscription "
+    "'paused since March', and somehow I am the one who feels empty."
 )
 
 
@@ -24,9 +24,9 @@ def main() -> None:
         raise ValueError(f"review is {len(REVIEW)} chars, gate is 1-199")
     if "\n" in REVIEW or not REVIEW.strip():
         raise ValueError("review must be a single non-empty line")
-    # Brief check: star rating, the 1:47 a.m. impulse buy and the named
+    # Brief check: star rating, the impulse buy and the forgotten
     # subscription must all survive any future edit of the line.
-    for marker in ("★☆☆☆☆", "1:47 a.m.", "Duolingo"):
+    for marker in ("★☆☆☆☆", "$180 karaoke machine", "paused since March"):
         if marker not in REVIEW:
             raise ValueError(f"review is missing its {marker!r} beat")
     os.makedirs("/output", exist_ok=True)
